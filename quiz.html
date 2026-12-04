@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Gov Unit 4 Kahoot Study Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        .glow-blue { animation: pulse-glow 2s infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.8); }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white flex flex-col justify-between overflow-x-hidden selection:bg-blue-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="w-full px-4 py-3 bg-slate-900/80 backdrop-blur-md border-b border-blue-500/20 flex justify-between items-center z-30 sticky top-0">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black px-3 py-1 rounded-xl text-sm sm:text-base tracking-wider shadow-lg">
+                AP GOV
+            </div>
+            <div>
+                <h1 class="font-extrabold text-sm sm:text-lg bg-gradient-to-r from-blue-300 via-indigo-300 to-cyan-200 bg-clip-text text-transparent leading-none">
+                    Unit 4 Mega Study Tool
+                </h1>
+                <span class="text-[10px] text-blue-300/70 font-semibold block sm:inline">American Political Ideologies and Beliefs</span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <button id="soundToggle" onclick="toggleAudio()" class="px-3 py-1.5 rounded-full bg-blue-900/50 hover:bg-blue-800/60 border border-blue-400/30 text-xs font-bold transition flex items-center space-x-1.5 shadow">
+                <span id="soundIcon">🔊</span>
+                <span id="soundLabel" class="hidden sm:inline">Sound ON</span>
+            </button>
+            
+            <button onclick="confirmReset()" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-300 transition">
+                🏠 Menu
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6 w-full max-w-5xl mx-auto z-10">
+
+        <!-- SCREEN 1: MAIN MENU -->
+        <div id="startScreen" class="w-full bg-slate-900/90 backdrop-blur-xl border border-blue-500/30 rounded-3xl p-5 sm:p-10 shadow-2xl space-y-6 animate-pop">
+            <div class="text-center space-y-3">
+                <div class="inline-block bg-blue-600/30 border border-blue-400/30 text-blue-300 font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest glow-blue">
+                    AP Exam Prep • Unit 4 Comprehensive Review
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    Unit 4 Kahoot Study Tool
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    Master political socialization, public opinion polling data graphs, ideology trends, and economic/social policies with Kahoot speed multipliers, streaks, and full answer rationales!
+                </p>
+            </div>
+
+            <!-- Quiz Setup Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <!-- Mode Selector -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-500/20 space-y-2">
+                    <label class="block text-xs font-bold text-blue-300 uppercase tracking-wider">Select Study Section</label>
+                    <select id="sectionSelect" class="w-full bg-slate-900 border border-blue-500/40 rounded-xl p-3 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        <option value="all">🌟 Full Unit 4 Test (All Sections)</option>
+                        <option value="1">Sec 1: American Attitudes about Government & Politics</option>
+                        <option value="2">Sec 2: Political Socialization</option>
+                        <option value="3">Sec 3: Changes in Ideology (Generational & Demographic Data)</option>
+                        <option value="4">Sec 4: Influence of Political Events on Ideology (9/11)</option>
+                        <option value="5">Sec 5: Measuring Public Opinion (Polling & Surveys)</option>
+                        <option value="6">Sec 6: Evaluating Public Opinion Data (Line Graphs & Tables)</option>
+                        <option value="7">Sec 7: Ideologies of Political Parties (Democrats vs. Republicans)</option>
+                        <option value="8">Sec 8: Ideology and Policy Making (Tax Rates & Maps)</option>
+                        <option value="9">Sec 9: Ideology and Economic Policy (Federal Reserve & Keynesian)</option>
+                        <option value="10">Sec 10: Ideology and Social Policy (School Choice & Spending)</option>
+                    </select>
+                </div>
+
+                <!-- Timer Settings -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-500/20 space-y-2">
+                    <label class="block text-xs font-bold text-blue-300 uppercase tracking-wider">Timer per Question</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="setTimerOption(15)" id="timer15" class="timer-btn bg-blue-600 text-white font-bold py-2 rounded-xl text-xs transition">15s (Fast)</button>
+                        <button type="button" onclick="setTimerOption(30)" id="timer30" class="timer-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 rounded-xl text-xs transition">30s (Standard)</button>
+                        <button type="button" onclick="setTimerOption(0)" id="timer0" class="timer-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 rounded-xl text-xs transition">Untimed</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-4 text-center">
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-12 py-4 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-lg sm:text-xl rounded-2xl shadow-xl shadow-emerald-900/40 transform hover:-translate-y-1 active:translate-y-0 transition border border-emerald-300">
+                    🎮 START QUIZ NOW!
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: GAMEPLAY SCREEN -->
+        <div id="gameScreen" class="w-full hidden space-y-4 animate-pop">
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-slate-900/90 backdrop-blur border border-blue-500/30 p-3 sm:p-4 rounded-2xl shadow-lg items-center">
+                <div>
+                    <span id="hudSection" class="text-[10px] text-blue-300 font-bold uppercase truncate block">Sec 1</span>
+                    <span id="questionCounter" class="text-sm sm:text-lg font-black text-white">1 / 10</span>
+                </div>
+
+                <div class="text-center flex justify-center">
+                    <div id="timerContainer" class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-slate-950 border-2 border-blue-500 flex items-center justify-center shadow-inner">
+                        <span id="timerText" class="text-sm sm:text-xl font-black text-amber-400">15</span>
+                    </div>
+                </div>
+
+                <div class="text-right">
+                    <div class="flex justify-end items-center space-x-1">
+                        <span class="text-xs">🔥</span>
+                        <span id="hudStreak" class="text-xs font-black text-amber-400">0 Streak</span>
+                    </div>
+                    <span id="hudScore" class="text-base sm:text-2xl font-black text-emerald-400">0 pts</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-blue-500/20">
+                <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-cyan-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="questionCard" class="bg-slate-900/90 backdrop-blur border border-blue-500/30 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-5 relative overflow-hidden">
+                <div id="passageBox" class="hidden bg-slate-950/80 p-4 rounded-2xl border border-blue-500/20 text-xs sm:text-sm text-slate-300 italic max-h-40 overflow-y-auto leading-relaxed">
+                    <!-- Passage text -->
+                </div>
+
+                <h3 id="questionText" class="text-base sm:text-xl font-bold text-white leading-snug min-h-[3rem]">
+                    Question Text Loading...
+                </h3>
+
+                <!-- Kahoot-Style Options Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1" id="optionsGrid">
+                    <button onclick="selectOption(0)" id="opt0" class="option-btn text-left p-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-start space-x-3 border border-rose-400/40">
+                        <span class="bg-rose-950/60 px-2.5 py-1 rounded-xl text-xs font-black shrink-0">▲</span>
+                        <span id="optText0" class="flex-grow">Option A</span>
+                    </button>
+
+                    <button onclick="selectOption(1)" id="opt1" class="option-btn text-left p-4 rounded-2xl bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-start space-x-3 border border-blue-400/40">
+                        <span class="bg-blue-950/60 px-2.5 py-1 rounded-xl text-xs font-black shrink-0">◆</span>
+                        <span id="optText1" class="flex-grow">Option B</span>
+                    </button>
+
+                    <button onclick="selectOption(2)" id="opt2" class="option-btn text-left p-4 rounded-2xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-start space-x-3 border border-amber-300/40">
+                        <span class="bg-amber-950/30 text-amber-950 px-2.5 py-1 rounded-xl text-xs font-black shrink-0">●</span>
+                        <span id="optText2" class="flex-grow">Option C</span>
+                    </button>
+
+                    <button onclick="selectOption(3)" id="opt3" class="option-btn text-left p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-start space-x-3 border border-emerald-400/40">
+                        <span class="bg-emerald-950/60 px-2.5 py-1 rounded-xl text-xs font-black shrink-0">■</span>
+                        <span id="optText3" class="flex-grow">Option D</span>
+                    </button>
+
+                    <button onclick="selectOption(4)" id="opt4" class="option-btn hidden text-left p-4 rounded-2xl bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white font-bold text-xs sm:text-sm shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-start space-x-3 border border-purple-400/40 sm:col-span-2">
+                        <span class="bg-purple-950/60 px-2.5 py-1 rounded-xl text-xs font-black shrink-0">★</span>
+                        <span id="optText4" class="flex-grow">Option E</span>
+                    </button>
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="feedbackBox" class="hidden p-4 rounded-2xl bg-slate-950/90 border border-blue-500/40 space-y-2 animate-pop">
+                    <div id="feedbackTitle" class="text-base sm:text-lg font-black flex items-center space-x-2"></div>
+                    <p id="feedbackExplanation" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                    <div class="text-right pt-2">
+                        <button onclick="nextQuestion()" class="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
+                            Next Question ➔
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULTS / SUMMARY SCREEN -->
+        <div id="resultsScreen" class="w-full hidden bg-slate-900/90 backdrop-blur-xl border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6 animate-pop">
+            <div class="inline-block bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black text-xs px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg">
+                Quiz Completed! 🏆
+            </div>
+            
+            <h2 class="text-3xl sm:text-5xl font-black text-white">Performance Summary</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-500/20">
+                    <span class="text-xs text-slate-400 font-bold uppercase block">Final Score</span>
+                    <span id="finalScore" class="text-2xl sm:text-4xl font-black text-emerald-400">0</span>
+                </div>
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-500/20">
+                    <span class="text-xs text-slate-400 font-bold uppercase block">Accuracy</span>
+                    <span id="finalAccuracy" class="text-2xl sm:text-4xl font-black text-blue-300">0%</span>
+                </div>
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-500/20">
+                    <span class="text-xs text-slate-400 font-bold uppercase block">Max Streak</span>
+                    <span id="finalStreak" class="text-2xl sm:text-4xl font-black text-amber-400">0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button onclick="restartQuiz()" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
+                    🔄 Play Again
+                </button>
+                <button id="retryMissedBtn" onclick="retryMissedQuestions()" class="hidden px-6 py-3 bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
+                    ❌ Re-attempt Missed (<span id="missedCount">0</span>)
+                </button>
+                <button onclick="openReviewModal()" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-500/40 font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
+                    📖 Review Answers
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- REVIEW MODAL -->
+    <div id="reviewModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-blue-500/40 w-full max-w-3xl max-h-[85vh] rounded-3xl p-5 sm:p-7 flex flex-col shadow-2xl space-y-4 animate-pop">
+            <div class="flex justify-between items-center border-b border-blue-500/20 pb-3">
+                <h3 class="text-base sm:text-xl font-black text-white">Answer Key & Explanations</h3>
+                <button onclick="closeReviewModal()" class="text-slate-400 hover:text-white font-bold text-xl px-2">✕</button>
+            </div>
+            
+            <div id="reviewList" class="flex-grow overflow-y-auto space-y-4 pr-2">
+                <!-- Dynamically filled -->
+            </div>
+
+            <div class="text-right pt-2 border-t border-blue-500/20">
+                <button onclick="closeReviewModal()" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl">
+                    Done Reviewing
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-3 text-center text-[11px] text-slate-300 bg-slate-950/80 border-t border-blue-500/20">
+        AP U.S. Government & Politics • Unit 4 Comprehensive Study Tool
+    </footer>
+
+    <script>
+        // Web Audio Synthesizer
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundIcon').innerText = audioEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').innerText = audioEnabled ? 'Sound ON' : 'Sound OFF';
+        }
+
+        function playTone(freq, type, duration) {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.15);
+            setTimeout(() => playTone(659.25, 'sine', 0.15), 100);
+            setTimeout(() => playTone(783.99, 'sine', 0.3), 200);
+        }
+
+        function playWrongSound() {
+            playTone(220, 'sawtooth', 0.2);
+            setTimeout(() => playTone(196, 'sawtooth', 0.3), 150);
+        }
+
+        function playClickSound() {
+            playTone(400, 'triangle', 0.05);
+        }
+
+        // FULL 68 QUESTION BANK FROM UNIT 4 PDF
+        const allQuestions = [
+            // SEC 1
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                question: "Which of the following public policies is best supported by the core value of free enterprise?",
+                options: [
+                    "The government subsidizing the cost of milk",
+                    "Congress passing legislation bailing out the automobile industry",
+                    "Taxpayers funding a national high-speed railway service",
+                    "After a review, the Federal Trade Commission approving a corporate merger of cable providers"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                question: "A person loses his job and refuses to accept any government assistance to get back on his feet, instead relying on savings and seeking a new job immediately. Which of the following core values would this person most relate to?",
+                options: [
+                    "Rule of law",
+                    "Free enterprise",
+                    "Individualism",
+                    "Equality of opportunity"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                question: "Which of the following is the best example of the democratic ideal of limited government?",
+                options: [
+                    "Interest groups lobbying the government to influence legislation on a particular issue",
+                    "The media covering a confirmation hearing for a potential Supreme Court justice",
+                    "Citizens voting to elect a new member of the United States Congress",
+                    "The United States Constitution enumerating specific powers to Congress"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                passage: "“The statesman who should attempt to direct private people in what manner they ought to [operate their business] would not only load himself with a most unnecessary attention, but assume authority which could safely be trusted... To direct private people in what manner they ought to employ their capitals... in almost all cases [is] a useless or hurtful regulation.” — Adam Smith, The Wealth of Nations, 1776",
+                question: "Which of the following best summarizes the perspective of Adam Smith in the passage?",
+                options: [
+                    "A strong centralized government is necessary to maintain economic order.",
+                    "Lowering taxes increases investment and allows the free market to flourish.",
+                    "The government should not try to regulate manufacturing.",
+                    "Civil liberties limit the power of the federal government to regulate the economy."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                question: "All of the following are traditional political values held by most Americans EXCEPT",
+                options: [
+                    "individual freedom",
+                    "representative democracy",
+                    "equality of opportunity",
+                    "equality of outcome",
+                    "due process of law"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "1",
+                sectionName: "Sec 1: American Attitudes about Government and Politics",
+                question: "Party identification in the United States is most successfully transmitted by which of the following?",
+                options: [
+                    "Workplace",
+                    "Church",
+                    "Educational system",
+                    "The media",
+                    "Family"
+                ],
+                correct: 4
+            },
+
+            // SEC 2
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Based on the line graph of church attendance in the United States (1972-2010), which of the following statements about church attendance in 1972 is true?",
+                options: [
+                    "In 1972, about 30% of people surveyed reported attending church monthly or less.",
+                    "In 1972, more people surveyed reported attending church weekly than reported attending rarely or never.",
+                    "In 1972, most people surveyed reported attending church yearly.",
+                    "In 1972, more people surveyed reported attending church yearly than reported attending weekly."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Based on the line graph, what percentage of people surveyed attended church weekly in 1990?",
+                options: [
+                    "35%",
+                    "30%",
+                    "25%",
+                    "15%"
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Which of the following is generally the most important agent of political socialization?",
+                options: [
+                    "Family",
+                    "The media",
+                    "Place of birth",
+                    "Social class"
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                passage: "“Just beyond the horizon of current events lie two possible political futures—both bleak, neither democratic... retribalization of large swaths of humankind by war... a Jihad... versus McWorld tied together by technology, ecology, communications, and commerce.” — Benjamin Barber, 'Jihad vs. McWorld,' 1992",
+                question: "Based on your knowledge of United States government and politics, with which of the following statements would the author most likely agree?",
+                options: [
+                    "Free market principles influence American political culture as well as the cultures of other countries.",
+                    "The United States is moving toward a single religion while other countries become more religiously fragmented.",
+                    "Capitalism has little influence beyond the borders of the United States because of retribalization.",
+                    "Citizens in the United States have witnessed a decline in civil liberties."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Which of the following is the best example of the 'McWorld' phenomenon described in Benjamin Barber's passage?",
+                options: [
+                    "The United States engages in free trade agreements, which leads to the export of American businesses and influences the culture of foreign countries.",
+                    "Private religious schools in the United States educate students alongside public secular schools.",
+                    "Market forces set the prices on a variety of goods sold in and outside the United States, increasing global poverty abroad.",
+                    "The increase in economic interdependence leads to a reduction of war and regional conflict."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Which of the following is the best summary of Benjamin Barber's argument?",
+                options: [
+                    "The expansion of democracy is seen as the primary cause of political conflict in the world.",
+                    "The world is becoming more globally united but also more aware of cultural differences, which may lead to conflict.",
+                    "The threat of terrorism requires cooperation, which is nearly impossible to achieve.",
+                    "Consumers in other parts of the world are less excited about American commercial products."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "When a child’s parents both identify strongly with the same political party, the child will most likely",
+                options: [
+                    "identify with the opposing party",
+                    "identify with the parents’ party",
+                    "have a low sense of political efficacy",
+                    "become an independent rather than a party identifier",
+                    "become alienated from the political system"
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Which of the following scenarios best illustrates political socialization?",
+                options: [
+                    "The government establishes a tax policy benefiting lower-income families.",
+                    "A young teenager hears her parents discussing politics around the dinner table, which influences her own views.",
+                    "A citizen serves on a jury and receives training on how to apply the law.",
+                    "A suspect is informed of his rights by an officer who is about to interrogate him."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Political socialization is the process by which",
+                options: [
+                    "the use of private property is regulated by the government",
+                    "governments communicate with each other",
+                    "public attitudes toward government are measured and reported",
+                    "political values are passed to the next generation",
+                    "children are trained for successful occupations"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "2",
+                sectionName: "Sec 2: Political Socialization",
+                question: "Which of the following scenarios best reflects the process of political socialization?",
+                options: [
+                    "An individual takes a civics course in school and develops opinions about politics.",
+                    "Members of Congress increasingly vote the same way as other members of their party.",
+                    "A group is able to attract new members by offering access to a broad network of people.",
+                    "As media choices increase, individuals expand their media consumption to new sources."
+                ],
+                correct: 0
+            },
+
+            // SEC 3
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Based on the Pew Research Center table on self-described personality traits by percent per generation, which of the following best describes how generations view themselves regarding the 'idealistic' trait?",
+                options: [
+                    "Millennial respondents are the least likely to consider themselves idealistic.",
+                    "Each group is less likely to identify as idealistic as they get older.",
+                    "Baby-Boomer respondents are more likely to consider themselves idealistic than Generation X respondents.",
+                    "Silent Generation respondents are the most likely to consider themselves idealistic."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Based on the traits table, which generation group is most likely to oppose a protest of national symbols or ceremonies?",
+                options: [
+                    "Silent",
+                    "Boomer",
+                    "Generation X",
+                    "Millennial"
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Which of the following best describes a trend in the traits data table?",
+                options: [
+                    "The older the respondents, the more likely they are to identify as patriotic.",
+                    "Generation X respondents are more likely to be politically active than Baby-Boomer respondents.",
+                    "Baby Boomer respondents are the most likely to consider themselves self-reliant.",
+                    "The younger the respondents, the more likely they are to identify as religious and moral."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Which of the following serves as an explanation for the differences between generations in voting patterns (How Generations Have Voted graphic)?",
+                options: [
+                    "Regional political party realignment",
+                    "Shifting issue networks",
+                    "Major political events affecting political attitudes",
+                    "Changes in political party mobilization techniques"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Which of the following statements draws an accurate comparison from the generational voting information graphic?",
+                options: [
+                    "The Nixon 'Boomer' generation was far more likely to vote Democrat when they were eighteen than the Truman 'Silent' generation.",
+                    "The Ford/Carter 'Boomer' generation has voted more consistently Republican than has the Bush/Obama 'Millennial' generation.",
+                    "The Roosevelt 'Greatest' generation voted Democrat in 2000 but voted Republican in 2006.",
+                    "The Reagan/Bush 'Gen X' generation voted more consistently with the national average than did the Nixon 'Boomer' generation."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "Based on the 'Republican Party Identification in 1984' line chart, the chart supports which of the following conclusions?",
+                options: [
+                    "A majority of the men polled identified with the Republican party.",
+                    "More men than women voted for Ronald Reagan in 1984.",
+                    "The younger a man was, the more likely he was to identify himself as a Democrat.",
+                    "The Geraldine Ferraro vice-presidential candidacy caused many formerly Republican women to identify with the Democrats.",
+                    "The gender gap among those who identified with the Republican party was narrowest for those between 25 and 34 years of age."
+                ],
+                correct: 4
+            },
+            {
+                sectionId: "3",
+                sectionName: "Sec 3: Changes in Ideology",
+                question: "An important change in political culture since 1950 is that United States citizens have become",
+                options: [
+                    "more likely to believe that their actions can influence government policy",
+                    "more trusting of nongovernmental institutions and leaders",
+                    "less trusting of governmental institutions and leaders",
+                    "less supportive of school integration",
+                    "less likely to think of themselves as ideologically moderate"
+                ],
+                correct: 2
+            },
+
+            // SEC 4
+            {
+                sectionId: "4",
+                sectionName: "Sec 4: Influence of Political Events on Ideology",
+                passage: "“One of the principal effects of 9/11 was instilling in Americans a fear that their personal security was at greater risk than ever before... The most important legacy of the American experience following 9/11 will not be the novelty of fear, but rather how well the country copes with that fear while adhering to its constitutional framework.” — Kathleen Hicks, 2006",
+                question: "The experience of those who lived through 9/11 needs to create which of the following outcomes, according to the author of the passage?",
+                options: [
+                    "Citizens should not let their fear of another terror attack override the country's ability to adhere to civil liberties protections outlined in the Constitution.",
+                    "Citizens need to acknowledge that the 9/11 attack was a unique event and work to develop a new strategy to combat future terror attacks.",
+                    "Citizens have to be willing to sacrifice some civil liberties in order to protect the country from future terroristic attacks.",
+                    "Citizens can rely on the government to develop plans to protect them in the event of a future attack."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "4",
+                sectionName: "Sec 4: Influence of Political Events on Ideology",
+                question: "Kathleen Hicks's passage on 9/11 is most related to which of the following concepts?",
+                options: [
+                    "Political partisanship",
+                    "Political socialization",
+                    "Political ideology",
+                    "Political polling"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "4",
+                sectionName: "Sec 4: Influence of Political Events on Ideology",
+                question: "Which of the following best explains how Kathleen Hicks's passage relates to the political process?",
+                options: [
+                    "Attacks on United States soil can mobilize the public to act and demand changes to the public policy process.",
+                    "Public opinion plays an important role in the development of new security measures to protect the United States.",
+                    "There are important political and cultural events that can cause the development of lasting political beliefs across groups of people in society.",
+                    "Citizens judge political leaders on how they react to internal and external threats."
+                ],
+                correct: 2
+            },
+
+            // SEC 5
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Which of the following is the best conclusion a polling group might draw from comparing the 'Agree-Disagree' poll ('The best way to ensure peace is through military strength' - 55% agree) with the 'Forced Choice' poll (Military strength 33% vs. Diplomacy 55%)?",
+                options: [
+                    "Including loaded phrases such as 'military strength' in questions skews the results of the poll.",
+                    "Asking the same question twice biases respondents, encouraging them to change their position.",
+                    "Using an agree-or-disagree format encourages respondents to agree with the position.",
+                    "A majority of Americans support using military force to ensure peace."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Based on the information provided, which of the following most likely explains the difference in result of the two polls?",
+                options: [
+                    "Margin of error",
+                    "Sampling method",
+                    "Type of poll",
+                    "Framing of question"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Based on the outcome of the polls, which of the following is likely true about questions that use the agree-disagree format?",
+                options: [
+                    "Questions that use the agree-disagree format increase the percentage of respondents who agree with the primary statement.",
+                    "Questions that use the agree-disagree format create confusion about what is being asked.",
+                    "Questions that use the agree-disagree format reduce support for public policy.",
+                    "Questions that use the agree-disagree promote considerations of other perspectives."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "A media organization randomly selects several polling places across a district on election evening, asking voters whom they voted for. The type of poll being used is known as",
+                options: [
+                    "an exit poll",
+                    "a benchmark poll",
+                    "an opinion poll",
+                    "a tracking poll"
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "A polling firm predicted election results by sampling 1,000 adults over two days using landline telephones of likely voters, but results were inaccurate. Which recommendation is best for the firm in the future?",
+                options: [
+                    "Sample people who have cell phones, in addition to those with landlines.",
+                    "Conduct the survey over a one-day period rather than two days.",
+                    "Adjust the results if the sample includes more people from one party than another.",
+                    "Use an Internet-based poll that encourages people to vote online."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "In 2014, a poll reported 51% support legislation to reduce carbon emissions, 47% oppose, with +/- 4% margin of error. Which inference can be made?",
+                options: [
+                    "More people support legislation to reduce carbon emissions than oppose it.",
+                    "More states are passing laws to reduce carbon emissions.",
+                    "A majority of people under 35 years of age support legislation.",
+                    "It is unclear whether more people support legislation to reduce carbon emissions than oppose it."
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Based on the Gallup open-ended question table ('What do you think is the most important problem facing this country today?'), which of the following is a limitation of the data when drawing conclusions?",
+                options: [
+                    "The results are incomplete, as only 3% of respondents were taken into account.",
+                    "The data were collected in a short time frame (Jan-Feb 2017), which does not reveal full-year trends.",
+                    "The data were compiled from an exit poll reflecting registered voters only.",
+                    "Respondents were presented with a list of problems from which they could choose multiple."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "A polling company used an online survey tool to randomly contact respondents without telephone lines in addition to phone calls. Which best explains this decision?",
+                options: [
+                    "The company saved money because it did not need to hire as many telephone interviewers.",
+                    "The company was establishing a benchmark poll at the beginning of a campaign.",
+                    "The company was interested in asking different questions to different individuals.",
+                    "The company wanted to ensure that the sample of the population was truly random."
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Which of the following best describes an exit poll?",
+                options: [
+                    "A poll that asks voters at randomly selected voting places whom they voted for so that election results can be predicted more quickly",
+                    "A poll conducted by having a computer randomly select phone numbers",
+                    "An opinion poll used to intentionally sway people's opinions",
+                    "A poll that randomly samples a population to capture public opinion at a given time"
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Which of the following is an accurate comparison of an exit poll and a tracking poll?",
+                options: [
+                    "Exit Poll: Conducted immediately after voting occurs | Tracking Poll: Uses nonrandom sampling techniques",
+                    "Exit Poll: Respondents assembled in discussion led by firm | Tracking Poll: Used to gauge presidential approval over time",
+                    "Exit Poll: Allows both voters and nonvoters | Tracking Poll: Opinions are representative",
+                    "Exit Poll: Responses used to judge election results before official count | Tracking Poll: Conducted over time to obtain changes in public opinion"
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "Which of the following is most important for getting an accurate measure of public opinion in a survey?",
+                options: [
+                    "Surveying only cell phone users",
+                    "Selecting a random sample",
+                    "Asking leading questions",
+                    "Contacting only registered voters",
+                    "Conducting the survey online"
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "5",
+                sectionName: "Sec 5: Measuring Public Opinion",
+                question: "A 2013 YouGov poll asked about a fictitious '1975 Public Affairs Act' attributed to President Obama. 13% of Democrats agreed and 19% of Republicans disagreed. What is illustrated?",
+                options: [
+                    "The type of information given in a poll question can affect how individuals respond.",
+                    "Public opinion polls serve as a source of public support.",
+                    "Small sample sizes produce more reliable results.",
+                    "When question wording is accurate, there is no margin of error."
+                ],
+                correct: 0
+            },
+
+            // SEC 6
+            {
+                sectionId: "6",
+                sectionName: "Sec 6: Evaluating Public Opinion Data",
+                question: "Based on the 'Top Priorities for the President and Congress' line graph (2010-2018), which of the following best explains the data?",
+                options: [
+                    "Between 2012 and 2018, the economy did not grow enough to make economic issues a top priority.",
+                    "Voters care more about jobs than budget deficit because of increased unemployment between 2010 and 2018.",
+                    "The economy is likely the most important issue because it is a broader category more open to individual interpretation than jobs and budget deficit.",
+                    "Complex issues such as budget deficit receive little attention in the media."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "6",
+                sectionName: "Sec 6: Evaluating Public Opinion Data",
+                question: "Which of the following is a likely public policy result of the data on the 'Top Priorities' line graph?",
+                options: [
+                    "Public policies that create jobs but increase deficit, such as tax cuts or infrastructure spending, will likely be prioritized over paying down national debt.",
+                    "Bills in Congress creating economic stimulus will pass with bipartisan support.",
+                    "A program to extend unemployment benefits will pass in 2018.",
+                    "Public policies paying down deficit will pass during next Congress."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "6",
+                sectionName: "Sec 6: Evaluating Public Opinion Data",
+                question: "Based on the line graph, which is likely true about midterm elections in 2018?",
+                options: [
+                    "The budget deficit was a bigger issue in 2018 than in 2010.",
+                    "Members of Congress running for reelection in 2018 emphasized budget deficit rather than jobs.",
+                    "Democrats were more likely than Republicans to vote in 2018.",
+                    "Economic issues were less likely to be discussed in 2018 than in the 2012 presidential election."
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "6",
+                sectionName: "Sec 6: Evaluating Public Opinion Data",
+                question: "Which of the following represents the most likely way the information in the Gallup open-ended table will be used?",
+                options: [
+                    "Media will use data to present horse race coverage of elections.",
+                    "PACs will use data to determine which candidates for elected office they will support.",
+                    "Congress will use data to suggest that there is support for their legislative proposals.",
+                    "Social movements will use this data in legal briefings before federal courts."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "6",
+                sectionName: "Sec 6: Evaluating Public Opinion Data",
+                question: "Candidates for political office use public opinion polls for all of the following purposes EXCEPT to",
+                options: [
+                    "assess recognition of candidate's name",
+                    "measure voters' support for candidate's issues",
+                    "bring the opposition's opinions into alignment with those of the candidate",
+                    "fine-tune policy stands",
+                    "identify key issues among voters"
+                ],
+                correct: 2
+            },
+
+            // SEC 7
+            {
+                sectionId: "7",
+                sectionName: "Sec 7: Ideologies of Political Parties",
+                question: "Which of the following public policies would Democrats be most likely to support?",
+                options: [
+                    "Removing regulations in the marketplace",
+                    "Securing a national public health care system",
+                    "Reducing national government oversight of education policies in each state",
+                    "Decreasing mandatory spending for entitlement programs like Medicare"
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "7",
+                sectionName: "Sec 7: Ideologies of Political Parties",
+                question: "Which of the following public policies would Republicans be most likely to support?",
+                options: [
+                    "Increasing government regulations in the market",
+                    "Increasing oversight of national government on small businesses",
+                    "Reducing national government involvement in education",
+                    "Reducing the role of state governments in health care"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "7",
+                sectionName: "Sec 7: Ideologies of Political Parties",
+                question: "Which of the following political parties would be most likely to support little or no regulation in the marketplace beyond property rights and voluntary trade?",
+                options: [
+                    "The Green Party",
+                    "The Republican Party",
+                    "The Libertarian Party",
+                    "The Democratic Party"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "7",
+                sectionName: "Sec 7: Ideologies of Political Parties",
+                question: "Based on the bar graph 'Ideological Composition of the House of Representatives' (1982–2012), which statement represents a trend supported by the data?",
+                options: [
+                    "Both party caucuses in the House consisted of more moderate members in 2012 than in 2002.",
+                    "The Republican caucus consisted of more ideologically conservative members in 1982 than in 2012.",
+                    "The number of House members between the most liberal Republican and the most conservative Democrat decreased between 1982 and 2012.",
+                    "The party caucuses in the Senate are more ideologically diverse than those in the House."
+                ],
+                correct: 2
+            },
+
+            // SEC 8
+            {
+                sectionId: "8",
+                sectionName: "Sec 8: Ideology and Policy Making",
+                question: "Using both maps ('Corporate Income Tax Rates by State in 2018' and 'Electoral College Results 2016'), which of the following best explains the role that ideology has played in shaping corporate tax rates?",
+                options: [
+                    "The maps indicate that there is no correlation between corporate tax rates and a state's ideology.",
+                    "The maps indicate that states that have high corporate tax rates are more likely to enact liberal policies.",
+                    "The maps indicate that states with high corporate tax rates are more likely to hold libertarian positions.",
+                    "The maps indicate that states with high corporate tax rates do not have an ideological preference."
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "8",
+                sectionName: "Sec 8: Ideology and Policy Making",
+                question: "Using both maps, how did states with the highest corporate tax rates vote in the 2016 election?",
+                options: [
+                    "States with highest corporate tax rates were more likely to vote for the Democrat in 2016.",
+                    "States split their votes between Democrat and Republican.",
+                    "States with highest corporate tax rates were more likely to vote for the Republican.",
+                    "There was no relationship between tax rates and candidate vote."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "8",
+                sectionName: "Sec 8: Ideology and Policy Making",
+                question: "Using both maps, how did states with the lowest corporate tax rates vote in the 2016 election?",
+                options: [
+                    "States with lowest corporate tax rates were more likely to vote for the Democrat.",
+                    "States with lowest tax rates had no distinct preference.",
+                    "States with lowest corporate tax rates were more likely to vote for the Republican in 2016.",
+                    "States with low tax rates were just as likely to vote for Democrat as Republican."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "8",
+                sectionName: "Sec 8: Ideology and Policy Making",
+                question: "Which of the following explains why any attempt to reduce Social Security benefits is difficult?",
+                options: [
+                    "The Supreme Court has ruled benefits are constitutionally required.",
+                    "Interest groups concerned with Social Security are ineffective.",
+                    "The global economy makes government insurance programs necessary.",
+                    "There are many voters who support Social Security.",
+                    "Government cannot predict the number of new retirees each year."
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "8",
+                sectionName: "Sec 8: Ideology and Policy Making",
+                question: "A state government places security cameras facing a popular site of protest in a public square in front of its statehouse. This scenario illustrates",
+                options: [
+                    "how political attitudes quickly shift in the United States",
+                    "the balance of promoting stability and ensuring civil liberties",
+                    "the free-rider problem of organizing civil rights protests",
+                    "the impact of globalization on individual political attitudes"
+                ],
+                correct: 1
+            },
+
+            // SEC 9
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Based on the line graph 'Relationship Between Ideology and Views of the Federal Reserve', the data would be least useful to a researcher interested in finding out which of the following?",
+                options: [
+                    "Whether or not there are ideological differences regarding job approval of the Federal Reserve",
+                    "Whether or not there was a decrease in support for the Federal Reserve after the 2008 financial crisis",
+                    "The percentage of conservatives who believe the Fed caused the 2008 financial crisis",
+                    "If the Federal Reserve was an institution broadly supported by liberals"
+                ],
+                correct: 1
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following descriptions is the information on the Federal Reserve line graph too limited to support?",
+                options: [
+                    "The more conservative an individual, the less likely to believe the Fed helps stabilize the economy.",
+                    "The more liberal an individual, the more likely to believe the Fed helps stabilize the economy.",
+                    "About half of very liberals believe the Fed helped stabilize the economy.",
+                    "Most who identify as very conservative believe that the Federal Reserve should be abolished."
+                ],
+                correct: 3
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following statements accurately explains a limitation of the Federal Reserve line graph?",
+                options: [
+                    "The line graph does not take into account the views of moderates.",
+                    "It is difficult to tell what the relationship is between ideology and perception of the Fed.",
+                    "The line graph does not illustrate differences along party lines regarding perception of the Fed.",
+                    "It is difficult to tell if there is a relationship between the two survey questions on the Federal Reserve."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                passage: "“In many places, classrooms are overcrowded and curricula are outdated... We must seek an educational system which grows in excellence as it grows in size... I intend to establish working groups... toward the Great Society. The solution to these problems does not rest on a massive program in Washington, nor solely on local authority. They require a creative federalism.” — President Lyndon B. Johnson, May 22, 1964",
+                question: "A liberal response to the 'strained resources' of local government in LBJ's speech most likely would include",
+                options: [
+                    "a reduction of federal income taxes so state/local governments can use those resources",
+                    "less federal regulation and more authority for local school boards",
+                    "an increase in federal spending on public education and more programs aimed at helping lower-income communities",
+                    "encouraging state and local governments to offer vouchers"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "A member of Congress who advocates for a more Keynesian approach to solving a recession will likely support which of the following policies?",
+                options: [
+                    "Lowering taxes on the wealthy to increase business investment",
+                    "Doing nothing and letting the recession work itself out",
+                    "Increasing federal spending programs to improve transportation systems",
+                    "Increasing interest rates to stimulate the economy"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Based on the table 'Views on the Size of Government and Government Services, by Gender, Income, and Party', which statement is supported by data?",
+                options: [
+                    "The higher the income, the more likely that the person will support smaller government.",
+                    "Liberals are less likely than conservatives to support bigger government.",
+                    "A decrease in income is likely to increase the possibility of obtaining a college degree.",
+                    "Women are more likely than men to be in favor of smaller government."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following statements is consistent with data shown in the 'Views on the Size of Government' bar graph table?",
+                options: [
+                    "Men are more likely than women to believe there should be an increase in government spending to provide social services for the elderly.",
+                    "Conservatives are more likely than liberals to believe spending on public transportation should be increased.",
+                    "Republicans are more likely than Democrats to believe that there should be fewer regulations on businesses to promote economic growth and increase wages.",
+                    "Those with higher incomes are more likely than those with lower incomes to believe education spending should be a federal responsibility."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following positions on the government's role in the marketplace is most influenced by Adam Smith's free market ideas?",
+                options: [
+                    "Economic equality should be the goal of public policy.",
+                    "Government should use its fiscal powers to address economic cycles.",
+                    "Government intervention in the free market should be avoided.",
+                    "A central banking system or federal reserve is necessary."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "The activities of the Federal Reserve Board have the most direct influence on",
+                options: [
+                    "bank interest rates",
+                    "government spending",
+                    "oil prices",
+                    "troop-strength levels of armed services",
+                    "availability of scarce minerals"
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "The primary responsibility for determining monetary policy in the United States rests with the",
+                options: [
+                    "International Monetary Fund",
+                    "World Bank",
+                    "Board of Governors of the Federal Reserve System",
+                    "Treasury Department",
+                    "Comptroller of the Currency"
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following best matches a political ideology with that ideology's position on the proper role of government in regulating the economy?",
+                options: [
+                    "Communitarian - The government should regulate monetary policy but not fiscal policy.",
+                    "Libertarian - Government regulation should increase when the economy is in decline.",
+                    "Conservative - The government should strictly limit its regulation of the marketplace.",
+                    "Liberal - The government should not intervene in economic decision-making."
+                ],
+                correct: 2
+            },
+            {
+                sectionId: "9",
+                sectionName: "Sec 9: Ideology and Economic Policy",
+                question: "Which of the following illustrates an economic policy most likely supported by an ideologically liberal individual?",
+                options: [
+                    "The Federal Reserve increasing interest rates",
+                    "Congress placing regulations on the marketplace by increasing the minimum wage",
+                    "A bill that would decrease funding for the food stamp program",
+                    "A state lowering income taxes to attract businesses"
+                ],
+                correct: 1
+            },
+
+            // SEC 10
+            {
+                sectionId: "10",
+                sectionName: "Sec 10: Ideology and Social Policy",
+                passage: "“Parents have the greatest stake in the outcome of their child's education... Equal access to a quality education should be a right for every American and every parent should have the right to choose how their child is educated... Let's empower forgotten parents to decide where their children go to school.” — Betsy DeVos, Secretary of Education, January 16, 2018",
+                question: "If the national government were united under a Democratic Congress and a Democratic president, which action would they most likely take in response to the goals expressed in Betsy DeVos's speech?",
+                options: [
+                    "The Democratic Congress passes legislation that strengthens the role of the national government in determining how school choice programs would be most equitably implemented in each state.",
+                    "A Democratic president issues an executive order giving control over school vouchers to the state level.",
+                    "A Democratic president uses the State of the Union address to push for the elimination of the Department of Education.",
+                    "A Democratic Congress delays action on legislation for school vouchers."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "10",
+                sectionName: "Sec 10: Ideology and Social Policy",
+                question: "Which of these statements reflects the message the author (Betsy DeVos) believes is most important about education?",
+                options: [
+                    "Parents should be involved in decisions about where their children go to school.",
+                    "The national government should take greater control in deciding where students go to school.",
+                    "School choice will not allow equal access for all students to a quality education.",
+                    "Vouchers will give an unfair advantage to the affluent and the powerful."
+                ],
+                correct: 0
+            },
+            {
+                sectionId: "10",
+                sectionName: "Sec 10: Ideology and Social Policy",
+                question: "Which of the following policies involves more state spending than federal spending?",
+                options: [
+                    "Military policy",
+                    "Social security",
+                    "Education",
+                    "Medicare",
+                    "Veterans affairs"
+                ],
+                correct: 2
+            }
+        ];
+
+        // STATE VARIABLES
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let timerSeconds = 15;
+        let selectedTimerSetting = 15;
+        let timerInterval = null;
+        let userAnswers = [];
+
+        function setTimerOption(val) {
+            selectedTimerSetting = val;
+            document.querySelectorAll('.timer-btn').forEach(btn => {
+                btn.className = "timer-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 rounded-xl text-xs transition";
+            });
+            if (val === 15) document.getElementById('timer15').className = "timer-btn bg-blue-600 text-white font-bold py-2 rounded-xl text-xs transition shadow-md";
+            if (val === 30) document.getElementById('timer30').className = "timer-btn bg-blue-600 text-white font-bold py-2 rounded-xl text-xs transition shadow-md";
+            if (val === 0) document.getElementById('timer0').className = "timer-btn bg-blue-600 text-white font-bold py-2 rounded-xl text-xs transition shadow-md";
+        }
+
+        function startQuiz() {
+            playClickSound();
+            const secFilter = document.getElementById('sectionSelect').value;
+            if (secFilter === 'all') {
+                activeQuestions = [...allQuestions];
+            } else {
+                activeQuestions = allQuestions.filter(q => q.sectionId === secFilter);
+            }
+
+            // Shuffle active questions for fresh replayability
+            activeQuestions.sort(() => Math.random() - 0.5);
+
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            userAnswers = [];
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            clearInterval(timerInterval);
+            const q = activeQuestions[currentIndex];
+
+            // Reset HUD & Progress
+            document.getElementById('hudSection').innerText = q.sectionName;
+            document.getElementById('questionCounter').innerText = `${currentIndex + 1} / ${activeQuestions.length}`;
+            document.getElementById('hudScore').innerText = `${score} pts`;
+            document.getElementById('hudStreak').innerText = `${streak} Streak`;
+
+            const progressPct = ((currentIndex) / activeQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+
+            // Reset Passage Box
+            const passageBox = document.getElementById('passageBox');
+            if (q.passage) {
+                passageBox.innerText = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            // Set Question Text
+            document.getElementById('questionText').innerText = q.question;
+
+            // Reset Feedback & Buttons
+            document.getElementById('feedbackBox').classList.add('hidden');
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.classList.remove('pointer-events-none');
+
+            // Set Options
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`opt${i}`);
+                const optText = document.getElementById(`optText${i}`);
+
+                if (i < q.options.length) {
+                    btn.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    optText.innerText = q.options[i];
+                } else {
+                    btn.classList.add('hidden');
+                }
+            }
+
+            // Handle Timer
+            if (selectedTimerSetting > 0) {
+                timerSeconds = selectedTimerSetting;
+                document.getElementById('timerContainer').classList.remove('hidden');
+                document.getElementById('timerText').innerText = timerSeconds;
+
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    document.getElementById('timerText').innerText = timerSeconds;
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        handleTimeout();
+                    }
+                }, 1000);
+            } else {
+                document.getElementById('timerContainer').classList.add('hidden');
+            }
+        }
+
+        function selectOption(selectedIndex) {
+            playClickSound();
+            clearInterval(timerInterval);
+            const q = activeQuestions[currentIndex];
+            const isCorrect = (selectedIndex === q.correct);
+
+            // Calculate Kahoot Speed Score
+            let timeBonus = 1;
+            if (selectedTimerSetting > 0) {
+                timeBonus = (timerSeconds / selectedTimerSetting);
+            }
+            let pointsEarned = 0;
+
+            if (isCorrect) {
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                pointsEarned = Math.round(1000 * (0.5 + 0.5 * timeBonus) + (streak * 50));
+                score += pointsEarned;
+                playCorrectSound();
+            } else {
+                streak = 0;
+                playWrongSound();
+            }
+
+            userAnswers.push({
+                question: q.question,
+                passage: q.passage,
+                sectionName: q.sectionName,
+                userChoice: selectedIndex !== null ? q.options[selectedIndex] : "Time Expired",
+                correctChoice: q.options[q.correct],
+                isCorrect: isCorrect
+            });
+
+            // Update UI feedback
+            showFeedback(isCorrect, q, pointsEarned);
+        }
+
+        function handleTimeout() {
+            playWrongSound();
+            const q = activeQuestions[currentIndex];
+            streak = 0;
+            userAnswers.push({
+                question: q.question,
+                passage: q.passage,
+                sectionName: q.sectionName,
+                userChoice: "Time Expired ⏱️",
+                correctChoice: q.options[q.correct],
+                isCorrect: false
+            });
+            showFeedback(false, q, 0, true);
+        }
+
+        function showFeedback(isCorrect, q, pointsEarned, timedOut = false) {
+            document.getElementById('hudScore').innerText = `${score} pts`;
+            document.getElementById('hudStreak').innerText = `${streak} Streak`;
+
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.classList.add('pointer-events-none');
+
+            // Dim incorrect choices & highlight correct choice
+            for (let i = 0; i < q.options.length; i++) {
+                const btn = document.getElementById(`opt${i}`);
+                if (i === q.correct) {
+                    btn.style.opacity = '1';
+                    btn.classList.add('ring-4', 'ring-emerald-400');
+                } else {
+                    btn.style.opacity = '0.35';
+                    btn.classList.remove('ring-4', 'ring-emerald-400');
+                }
+            }
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExp = document.getElementById('feedbackExplanation');
+
+            feedbackBox.classList.remove('hidden');
+
+            if (timedOut) {
+                feedbackTitle.innerHTML = `<span class="text-amber-400">⏱️ Time's Up!</span>`;
+                feedbackExp.innerHTML = `Correct Answer: <strong class="text-emerald-400">${q.options[q.correct]}</strong>`;
+            } else if (isCorrect) {
+                feedbackTitle.innerHTML = `<span class="text-emerald-400">Correct! 🎉 +${pointsEarned} pts</span>`;
+                feedbackExp.innerHTML = `Awesome job! Keep that streak going.`;
+            } else {
+                feedbackTitle.innerHTML = `<span class="text-rose-400">Incorrect ❌</span>`;
+                feedbackExp.innerHTML = `Correct Answer: <strong class="text-emerald-400">${q.options[q.correct]}</strong>`;
+            }
+        }
+
+        function nextQuestion() {
+            // Remove rings
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById(`opt${i}`);
+                btn.classList.remove('ring-4', 'ring-emerald-400');
+            }
+
+            currentIndex++;
+            if (currentIndex < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            const resultsScreen = document.getElementById('resultsScreen');
+            resultsScreen.classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const correctCount = userAnswers.filter(a => a.isCorrect).length;
+            const accuracy = Math.round((correctCount / total) * 100);
+
+            document.getElementById('finalScore').innerText = score;
+            document.getElementById('finalAccuracy').innerText = `${accuracy}%`;
+            document.getElementById('finalStreak').innerText = maxStreak;
+
+            const missedCount = total - correctCount;
+            const retryBtn = document.getElementById('retryMissedBtn');
+            if (missedCount > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('missedCount').innerText = missedCount;
+            } else {
+                retryBtn.classList.add('hidden');
+                try {
+                    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+                } catch (e) {}
+            }
+        }
+
+        function retryMissedQuestions() {
+            const missedQuestions = activeQuestions.filter((q, idx) => !userAnswers[idx].isCorrect);
+            activeQuestions = missedQuestions;
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            userAnswers = [];
+
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        function confirmReset() {
+            if (confirm("Return to main menu? Current quiz progress will be reset.")) {
+                clearInterval(timerInterval);
+                document.getElementById('gameScreen').classList.add('hidden');
+                document.getElementById('resultsScreen').classList.add('hidden');
+                document.getElementById('startScreen').classList.remove('hidden');
+            }
+        }
+
+        function openReviewModal() {
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((ans, idx) => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border text-xs sm:text-sm space-y-1.5 ${
+                    ans.isCorrect 
+                        ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-100' 
+                        : 'bg-rose-950/40 border-rose-500/30 text-rose-100'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center font-bold">
+                        <span class="text-blue-300">${ans.sectionName}</span>
+                        <span>${ans.isCorrect ? '✅ Correct' : '❌ Missed'}</span>
+                    </div>
+                    ${ans.passage ? `<p class="italic text-slate-300 text-xs bg-slate-950/50 p-2 rounded-xl">${ans.passage}</p>` : ''}
+                    <p class="font-bold text-white">Q${idx+1}: ${ans.question}</p>
+                    <p class="${ans.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">Your Answer: ${ans.userChoice}</p>
+                    ${!ans.isCorrect ? `<p class="text-emerald-400 font-bold">Correct Answer: ${ans.correctChoice}</p>` : ''}
+                `;
+
+                reviewList.appendChild(card);
+            });
+
+            document.getElementById('reviewModal').classList.remove('hidden');
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
